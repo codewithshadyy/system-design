@@ -118,3 +118,24 @@ exports.Redirect = async(req, res) => {
         
     }
 }
+
+
+exports.seeUrls = async (req, res) => {
+
+
+    try{
+
+
+        const urls = await Url.find()
+
+        return res.status(200).json(urls)
+
+    }catch(error){
+
+        return res.status(500).json({
+            message:"Server error fetching urls",
+            error:error.message
+        })
+    }
+    
+}
