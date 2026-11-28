@@ -5,7 +5,7 @@
   "main": "./src/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev":"nodemon ./src/server.js",
+    "dev": "nodemon ./src/server.js",
     "start": "nodemon  ./src/server"
   },
   "keywords": [],
@@ -15,8 +15,10 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.1",
     "nanoid": "^3.3.20",
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "redis": "^6.4.0"
   }
 }
