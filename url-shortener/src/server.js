@@ -5,11 +5,15 @@ const {databaseConnection} = require("./config/db")
 
 const  {env_variables} = require("./config/env")
 
+const {connectRedis} = require("./config/redis")
+
 
 
 async function startServer() {
 
     try {
+
+        await connectRedis()
 
         await databaseConnection()
 
