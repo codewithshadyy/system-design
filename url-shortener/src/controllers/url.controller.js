@@ -95,6 +95,9 @@ exports.Redirect = async(req, res) => {
     try {
 
 
+        
+
+
         const urlRecord = await Url.findOneAndUpdate(
            {shortCode:req.params.shortCode},
            {$inc:{clicks:1}},
