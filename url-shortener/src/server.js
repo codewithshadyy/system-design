@@ -13,9 +13,10 @@ async function startServer() {
 
     try {
 
-        await connectRedis()
+     
 
         await databaseConnection()
+           await connectRedis()
 
         app.listen(env_variables.port, () => {
 
