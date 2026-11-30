@@ -142,3 +142,27 @@ exports.seeUrls = async (req, res) => {
     }
     
 }
+
+exports.checkByShortcode = async(req, res) => {
+
+
+    try {
+
+        const {shortCode} = req.params
+
+        const key  = 
+
+        const exists  =  await Url.findOne({shortCode})
+
+        if()
+        
+    } catch (error) {
+
+        return res.status(500).json({
+            success:false,
+            message:"Server error",
+            error:error.message
+        })
+        
+    }
+}
