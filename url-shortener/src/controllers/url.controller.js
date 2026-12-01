@@ -149,7 +149,7 @@ exports.checkByShortcode = async(req, res) => {
 
     try {
 
-        const shortCode = req.params.shortCode
+        const {shortCode} = req.params.id
 
        const cacheKey = `ShortCode:${shortCode}`
 
