@@ -2,6 +2,7 @@
 
 const Url = require("../models/Url")
 const {nanoid} = require("nanoid")
+const {redisClient} = require("../config/redis")
 
 
 
@@ -148,13 +149,73 @@ exports.checkByShortcode = async(req, res) => {
 
     try {
 
-        const {shortCode} = req.params
+        const shortCode = req.params.shortCode
 
-        const key  = 
+       const cacheKey = `ShortCode:${shortCode}`
 
-        const exists  =  await Url.findOne({shortCode})
+        try {
 
-        if()
+            if(redisClient.isReady){
+                const cachedUrl = await redisClient.get(cacheKey)
+
+                if(cachedUrl){
+
+                    return res.status(200).json({
+                        source:"Redis",
+                        data:JSON.parse(cachedUrl)
+                    })
+                }  
+
+
+
+
+            }
+
+
+            const url = await Url.findOne({shortCode})
+
+
+            if(!url){
+                return res.status(404).json({
+                    success:false,
+                    message:"url not found",
+                    error:error.message
+                })
+            }
+
+            if(redisClient.isReady){
+
+                try {
+
+                    await  redisClient.set(
+                        cacheKey,
+                        JSON.stringify(url)
+                    )
+                    
+                } catch (error) {
+
+                    console.log("Failed to write to redis")
+                    
+                    
+                }
+            }
+
+            return res.status(200).json({
+                success:false,
+                data:url,
+
+            })
+
+
+        } catch (error) {
+
+            return res.status(500).json({
+                success:false,
+                message:"Error in redis",
+                error:error.message
+                        })
+            
+        }
         
     } catch (error) {
 

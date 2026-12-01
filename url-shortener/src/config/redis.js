@@ -10,7 +10,7 @@ const redisClient = createClient({
     url:env_variables.redis
 })
 
-exports.connectRedis = async() => {
+const connectRedis = async() => {
 
     try {
 
@@ -26,3 +26,5 @@ exports.connectRedis = async() => {
     }
 
 }
+
+module.exports = {redisClient, connectRedis}
